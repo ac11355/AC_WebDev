@@ -1,0 +1,203 @@
+/* Enhancements layered on top of style.css (linked after it). */
+
+/* ---------- Page transition (white screen + the logo) ---------- */
+.page-wipe {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #fff;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.page-wipe svg {
+  display: block;
+  height: min(30rem, 70vh);
+  width: auto;
+  overflow: visible;
+}
+
+/* Covers the page from the first paint when arriving via a transition.
+   It draws the same logo as a background image, so there is no flash before
+   main.js takes over. The animation is a failsafe so a page without main.js
+   never stays white. */
+html.pt-enter body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 2147483000;
+  background: #fff url("../img/thebestazelin.svg") center / auto min(30rem, 70vh) no-repeat;
+  animation: pt-failsafe 0s linear 2.5s forwards;
+}
+
+@keyframes pt-failsafe {
+  to { opacity: 0; visibility: hidden; }
+}
+
+/* GSAP runs the marquee when JS is available (main.js removes .js otherwise) */
+.js .marquee-group {
+  animation: none;
+}
+
+/* ---------- Filter ---------- */
+.is-hidden {
+  display: none !important;
+}
+
+.side-list a.is-active {
+  color: var(--accent, #cf5f94);
+  font-style: italic;
+}
+
+.filter-bar {
+  position: sticky;
+  top: var(--nav-h, 4.5rem);
+  z-index: 50;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 2rem;
+  margin: 0 0 2rem;
+  padding: 0.75rem 0;
+  background: #fff;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.12);
+}
+
+.filter-group,
+.filter-sort {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.filter-label {
+  font-size: 0.75rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: #555;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.filter-bar button {
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.filter-bar .chip {
+  width: auto;
+  padding: 0.3rem 0.85rem;
+  border: 1px solid #000;
+  border-radius: 999px;
+  background: #fff;
+  color: #000;
+  font-size: 0.85rem;
+  text-transform: none;
+}
+
+.filter-bar .chip:hover:not(:disabled) {
+  background: #fff;
+  color: #cf5f94;
+  border-color: #cf5f94;
+}
+
+.filter-bar .chip.is-active,
+.filter-bar .chip.is-active:hover {
+  background: #000;
+  border-color: #000;
+  color: #fff;
+}
+
+.filter-bar .chip:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.filter-sort select {
+  padding: 0.3rem 0.6rem;
+  border: 1px solid #000;
+  border-radius: 999px;
+  background: #fff;
+  font: inherit;
+  font-size: 0.85rem;
+}
+
+.filter-count {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 0 0 0 auto;
+  font-size: 0.85rem;
+  color: #555;
+}
+
+@media screen and (width < 768px) {
+  .filter-bar {
+    position: static;
+  }
+
+  .filter-count {
+    margin-left: 0;
+  }
+}
+
+/* ---------- Logo (inline SVG replaces the <img>; same sizes as style.css) ---------- */
+.logo svg {
+  display: block;
+  width: auto;
+  overflow: visible;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.home-info .logo svg {
+  position: relative;
+  z-index: 2;
+  height: 25rem;
+  margin-top: -5rem;
+  margin-bottom: -7rem;
+}
+
+.home-info .logo:hover svg {
+  transform: scale(1.25);
+}
+
+.side .logo svg {
+  height: 18rem;
+  margin-top: -4rem;
+  margin-bottom: -4rem;
+}
+
+.side .logo:hover svg {
+  transform: scale(1.05);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .logo svg {
+    transition: none;
+  }
+}
+
+@media screen and (width < 768px) {
+  .home-info .logo svg,
+  .side .logo svg {
+    height: 6rem;
+    margin-top: -0.9rem;
+    margin-bottom: -1.8rem;
+  }
+}
+
+/* Respect "reduce motion": show reveal elements normally, no animation (Week 14) */
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
